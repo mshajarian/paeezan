@@ -1,0 +1,68 @@
+01 — Integration points
+
+Review the scoring, star collection and game-over scripts. Identify where to integrate currency rewards without introducing direct dependencies between gameplay and persistence. Check the existing ScriptableObject events before suggesting any new ones. Do not modify the code yet.
+
+02 — Progression data
+
+Extend the existing save model to include currency, owned themes, equipped themes and powerup quantities. Preserve player names and high scores. Initialize default values when progression data is missing. Reuse the current persistence implementation.
+
+03 — Currency rewards
+
+Implement currency rewards based on the number of stars collected during a run. Grant the reward through the existing game-over event and prevent duplicate rewards. Save the updated balance immediately.
+
+04 — Shop configuration
+
+Create a JSON catalog for shop items with stable IDs, categories, display names, prices, quantities, visual references and ordering. Include two powerups, two purchasable player themes and two purchasable world themes in addition to the defaults. Follow the existing resource-loading conventions.
+
+05 — Purchase logic
+
+Implement the purchase logic using the progression data and shop catalog. Validate the balance before deducting currency and updating ownership or inventory. Prevent duplicate theme purchases. Purchasing a theme should not automatically equip it.
+
+06 — Shop UI integration
+
+Connect the existing shop UI and item prefabs to the catalog. Bind the currency balance, item prices, ownership status and inventory quantities to the existing UI elements. Connect the purchase buttons and refresh the relevant components through ScriptableObject events. Keep the current layout and artwork unchanged.
+
+07 — Theme equipping
+
+Connect the existing equip buttons to the progression system. Only allow owned themes to be equipped, with one active player theme and one active world theme. Update the button states and persist equipment changes.
+
+08 — Theme application
+
+Apply the equipped player and world themes when initializing the ball and rings. Reuse the existing rendering components and prefabs. Keep the visual changes separate from collision geometry and gameplay logic.
+
+09 — Shield powerup
+
+Extend the existing collision handling to support a one-hit shield. Consume one item from the inventory upon successful activation. Prevent activation while the shield is already active or after game over. Reset the shield state when the run ends.
+
+10 — Double-score powerup
+
+Implement a double-score effect that lasts 10 seconds. Apply the multiplier through the existing scoring logic while keeping the collected star count independent for currency calculation. Handle effect expiration and reset its state between runs.
+
+11 — Powerup HUD integration
+
+Connect the existing HUD buttons to the powerup activation logic. Update inventory quantities and active-effect indicators through the existing event system. Make sure pressing these buttons does not also trigger lane switching.
+
+12 — Initial collision protection
+
+Add one second of shield protection at the beginning of each run. Keep this separate from the consumable shield so it does not affect the inventory.
+
+13 — Purchase feedback
+
+The purchase logic rejects transactions when the player does not have enough currency, but this needs visible feedback. Connect the purchase result to the UI and add a short DOTween animation to indicate a failed purchase.
+
+14 — Gameplay effects
+
+Add some lightweight DOTween animations or particle effects to star collection, shield activation and double-score activation. Reuse the existing visual assets and keep the effects consistent with the current design.
+
+15 — Free currency
+
+Add a free coin button to the shop for testing purchases. Connect it to the existing currency update logic and make sure the balance refreshes immediately.
+
+16 — Resource organization
+
+Check the ScriptableObject folder and its Resources directories. The shop JSON configuration in the main Resources folder does not follow the existing project structure. Move it to an appropriate location and update the loading path. 
+
+17 — Shop catalog editor
+
+Create a ShopCatalog ScriptableObject so all shop items and their properties can be edited directly in the Unity Inspector. Add an Inspector button to overwrite the existing shop JSON file with the ScriptableObject data.
+
