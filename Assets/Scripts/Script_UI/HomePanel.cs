@@ -18,7 +18,7 @@ namespace UI
         private void Start()
         {
             playerNameText.text = PlayerPrefsSaveService.Main.LoadString("PlayerName","HoneyDrops");
-            playerHighScoreText.text = "HighScore : " + PlayerPrefsSaveService.Main.LoadInt("PlayerHighScore", 5000).ToString();
+            playerHighScoreText.text = "HighScore : " + PlayerPrefsSaveService.Main.LoadHighScore();
             startGameButton.onClick.AddListener(StartGame);
         }
 

@@ -4844,6 +4844,7 @@ GameObject:
   - component: {fileID: 6090028493114685030}
   - component: {fileID: 7247860287937453818}
   - component: {fileID: 7568307738933520026}
+  - component: {fileID: 7568307738933520027}
   m_Layer: 0
   m_Name: Prefab_Score
   m_TagString: Untagged
@@ -4968,3 +4969,15 @@ BoxCollider2D:
   m_AutoTiling: 0
   m_Size: {x: 0.48, y: 0.48}
   m_EdgeRadius: 0
+--- !u!114 &7568307738933520027
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7979489436589332806}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6baf85f05cd54160a1d2b03d9e59c3e4, type: 3}
+  m_Name:
+  m_EditorClassIdentifier:

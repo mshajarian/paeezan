@@ -7,6 +7,9 @@ namespace ScriptableObjects.Services
     [CreateAssetMenu(menuName = "Services/Player Prefs Save Service", fileName = "PlayerPrefsSaveService")]
     public class PlayerPrefsSaveService : ScriptableObject
     {
+        private const string HighScoreKey = "PlayerScore";
+        private const int DefaultHighScore = 5000;
+
         public static PlayerPrefsSaveService Main
         {
             get
@@ -35,6 +38,20 @@ namespace ScriptableObjects.Services
         public int LoadInt(string key, int defaultValue = 0)
         {
             return PlayerPrefs.GetInt(key, defaultValue);
+        }
+
+        public int LoadHighScore()
+        {
+            int previousMenuScore = LoadInt("PlayerHighScore", -1);
+            int previousExportScore = LoadInt("Score", -1);
+            int highScore = Mathf.Max(LoadInt(HighScoreKey, -1), Mathf.Max(previousMenuScore, previousExportScore));
+            return highScore >= 0 ? highScore : DefaultHighScore;
+        }
+
+        public void SaveHighScore(int score)
+        {
+            if (score > LoadHighScore())
+                SaveInt(HighScoreKey, score);
         }
 
         public void SaveFloat(string key, float value)

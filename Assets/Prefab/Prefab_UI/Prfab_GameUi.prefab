@@ -430,6 +430,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1667028451597672363}
+  - component: {fileID: 1667028451597672364}
   m_Layer: 5
   m_Name: Prfab_GameUi
   m_TagString: Untagged
@@ -460,6 +461,24 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &1667028451597672364
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7184433992705237812}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 54ecf85b6c7842bf9570faa5584bb8e4, type: 3}
+  m_Name:
+  m_EditorClassIdentifier:
+  powerupRequested: {fileID: 11400000, guid: c47d2822d1f24bf59ad84169831874ea, type: 2}
+  powerupStateChanged: {fileID: 11400000, guid: f1d871e0478448bc8d5117e2e38eb135, type: 2}
+  onButtonClick: {fileID: 11400000, guid: 37f852b3d1f439849927d92a834b1a8f, type: 2}
+  roundedPanel: {fileID: 21300000, guid: 9862a0a9e3ea47a8ba6ded573211c804, type: 3}
+  shieldIcon: {fileID: 21300000, guid: 32d185c3a9c74f54b8bf5e9f2246b42a, type: 3}
+  doubleScoreIcon: {fileID: 21300000, guid: 752d8f44566b46e7a448db5fb154242f, type: 3}
 --- !u!1 &7779049000221558742
 GameObject:
   m_ObjectHideFlags: 0

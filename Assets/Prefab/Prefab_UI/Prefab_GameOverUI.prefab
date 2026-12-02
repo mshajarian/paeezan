@@ -1235,7 +1235,7 @@ MonoBehaviour:
           m_BoolArgument: 0
         m_CallState: 2
       - m_Target: {fileID: 8907834068420772779}
-        m_TargetAssemblyTypeName: UI.Share.ShareManager, Assembly-CSharp
+        m_TargetAssemblyTypeName: UI.ShareManager, Assembly-CSharp
         m_MethodName: ShareButton
         m_Mode: 1
         m_Arguments:

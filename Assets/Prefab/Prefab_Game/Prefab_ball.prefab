@@ -105,6 +105,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   OnScoreChanged: {fileID: 11400000, guid: db30db1ce9eefb04ab40230346534c26, type: 2}
+  onStarCollected: {fileID: 11400000, guid: 9bb08eba3e454aaeaf43da5ea8f21c45, type: 2}
+  powerupRequested: {fileID: 11400000, guid: c47d2822d1f24bf59ad84169831874ea, type: 2}
+  powerupStateChanged: {fileID: 11400000, guid: f1d871e0478448bc8d5117e2e38eb135, type: 2}
+  shieldSprite: {fileID: -2532087816333192471, guid: e1429d602ce477e43bff7416ef975da0, type: 3}
+  doubleScoreSprite: {fileID: 21300000, guid: 752d8f44566b46e7a448db5fb154242f, type: 3}
   OnGameEnded: {fileID: 11400000, guid: 5ccc7e5964b70384f887f7cae16219e1, type: 2}
   OnStartMoving: {fileID: 11400000, guid: 30e25eb3e35a48e4eaf85de946547ee8, type: 2}
   dieParticle: {fileID: 4854104173563841966}

@@ -8,7 +8,7 @@ namespace Progression.Tests
     public class ProgressionServiceTests
     {
         private const string Shield = "powerup.shield";
-        private const string SlowOrbit = "powerup.slow_orbit";
+        private const string DoubleScore = "powerup.double_score";
         private const string Amber = "player.amber";
         private const string Mist = "world.mist";
 
@@ -120,7 +120,7 @@ namespace Progression.Tests
                 Assert.That(service.EquipTheme(ThemeCategory.World, Mist), Is.EqualTo(ProgressionResult.Success));
                 Assert.That(service.PurchasePowerup(Shield, 2), Is.EqualTo(ProgressionResult.Success));
                 Assert.That(service.PurchasePowerup(Shield, 2), Is.EqualTo(ProgressionResult.Success));
-                Assert.That(service.PurchasePowerup(SlowOrbit, 3), Is.EqualTo(ProgressionResult.Success));
+                Assert.That(service.PurchasePowerup(DoubleScore, 3), Is.EqualTo(ProgressionResult.Success));
                 Assert.That(service.ConsumePowerup(Shield), Is.EqualTo(ProgressionResult.Success));
 
                 var reloaded = new ProgressionService(new PlayerPrefsProgressionStorage(keyPrefix));
@@ -130,7 +130,7 @@ namespace Progression.Tests
                 Assert.That(reloaded.EquippedPlayerThemeId, Is.EqualTo(Amber));
                 Assert.That(reloaded.EquippedWorldThemeId, Is.EqualTo(Mist));
                 Assert.That(reloaded.GetPowerupQuantity(Shield), Is.EqualTo(1));
-                Assert.That(reloaded.GetPowerupQuantity(SlowOrbit), Is.EqualTo(1));
+                Assert.That(reloaded.GetPowerupQuantity(DoubleScore), Is.EqualTo(1));
                 Assert.That(PlayerPrefs.GetString("PlayerName", ""), Is.EqualTo(existingName));
                 Assert.That(PlayerPrefs.GetInt("PlayerScore", -1), Is.EqualTo(existingScore));
                 Assert.That(PlayerPrefs.GetInt("PlayerHighScore", -1), Is.EqualTo(existingHomeScore));
@@ -147,7 +147,7 @@ namespace Progression.Tests
         public void LegacySnapshotRetainsKnownDataAndSuppliesMissingDefaults()
         {
             var storage = new MemoryStorage();
-            storage.Slots[0] = "{\"coins\":8,\"ownedPlayerThemeIds\":[\"player.amber\"],"
+            storage.Slots[0] = "{\"coins\":8,\"ownedPlayerThemeIds\":[\"player.amber\",\"player.old-palette\"],"
                 + "\"equippedPlayerThemeId\":\"player.jade\"}";
 
             var service = new ProgressionService(storage);
@@ -158,7 +158,22 @@ namespace Progression.Tests
             Assert.That(service.GetPowerupQuantity(Shield), Is.Zero);
 
             Assert.That(service.EquipTheme(ThemeCategory.Player, Amber), Is.EqualTo(ProgressionResult.Success));
-            Assert.That(new ProgressionService(storage).EquippedPlayerThemeId, Is.EqualTo(Amber));
+            var reloaded = new ProgressionService(storage);
+            Assert.That(reloaded.EquippedPlayerThemeId, Is.EqualTo(Amber));
+            Assert.That(reloaded.OwnsTheme(ThemeCategory.Player, "player.old-palette"), Is.True);
+        }
+
+        [Test]
+        public void LegacySlowOrbitStockMigratesToDoubleScoreOnce()
+        {
+            var storage = new MemoryStorage();
+            storage.Slots[0] = "{\"schemaVersion\":1,\"revision\":3,\"consumables\":["
+                + "{\"itemId\":\"powerup.slow_orbit\",\"count\":3}]}";
+
+            var service = new ProgressionService(storage);
+            Assert.That(service.GetPowerupQuantity(DoubleScore), Is.EqualTo(3));
+            Assert.That(service.ConsumePowerup(DoubleScore), Is.EqualTo(ProgressionResult.Success));
+            Assert.That(new ProgressionService(storage).GetPowerupQuantity(DoubleScore), Is.EqualTo(2));
         }
 
         [Test]

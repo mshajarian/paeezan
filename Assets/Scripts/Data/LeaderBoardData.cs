@@ -24,7 +24,6 @@ namespace Data
         
         [SerializeField] private int loadFrameCount = 1;
         [SerializeField] private int insertChunkSize = 5000;
-        private bool _isLoading;
         private LeaderBoardTabType _loadingTab = LeaderBoardTabType.Nothing;
         private Coroutine loadingCoroutine;
         private Coroutine insertCoroutine;
@@ -54,20 +53,21 @@ namespace Data
 
         private void CheckForLoad(int tabType)
         {
-            if(tabType == (int)_loadingTab) return;
-            if (_isLoading) return;
-            
-            OnLoadingPanelShow.Raise();
-            
+            if (tabType == (int)_loadingTab)
+                return;
+
             _loadingTab = (LeaderBoardTabType)tabType;
-            if(loadingCoroutine!=null) StopCoroutine(loadingCoroutine);
-            if(insertCoroutine!=null) StopCoroutine(insertCoroutine);
+            if (loadingCoroutine != null)
+                StopCoroutine(loadingCoroutine);
+            if (insertCoroutine != null)
+                StopCoroutine(insertCoroutine);
+
+            OnLoadingPanelShow.Raise();
             loadingCoroutine = StartCoroutine(LoadLeaderboardCoroutine());
         }
 
         private IEnumerator LoadLeaderboardCoroutine()
         {
-            _isLoading = true;
             string[] lines = namesFile.text.Split('\n');
             int total = lines.Length;
             int chunkSize = Mathf.CeilToInt((float)total / loadFrameCount);
@@ -86,7 +86,6 @@ namespace Data
                     players.Add(new PlayerInfo
                     {
                         name = nameOfUser,
-                        rank = i + 1,
                         score = Random.Range(0, 100000),
                         isUser = false
                     });
@@ -102,7 +101,7 @@ namespace Data
             PlayerInfo user = new PlayerInfo
             {
                 name = PlayerPrefsSaveService.Main.LoadString("PlayerName", "Honey Drops"),
-                score = PlayerPrefsSaveService.Main.LoadInt("PlayerScore", 5000),
+                score = PlayerPrefsSaveService.Main.LoadHighScore(),
                 isUser = true
             };
 
@@ -116,21 +115,19 @@ namespace Data
             if (index < 0) index = ~index;
 
             players.Insert(index, user);
-            user.rank = index + 1;
 
             int total = players.Count;
             
-            for (int i = 1; i < total; i += insertChunkSize)
+            for (int i = 0; i < total; i += insertChunkSize)
             {
                 int end = Mathf.Min(i + insertChunkSize, total);
                 for (int j = i; j < end; j++)
                 {
-                    players[j].rank = j;
+                    players[j].rank = j + 1;
                 }
                 yield return null;
             }
             OnDataLoaded.Raise();
-            _isLoading = false;
         }
     }
 }

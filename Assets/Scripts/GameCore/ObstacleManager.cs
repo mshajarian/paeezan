@@ -7,7 +7,7 @@ namespace GameCore
 {
     public class ObstacleManager : MonoBehaviour
     {
-        [SerializeField] private IntEvent OnScoreChanged;
+        [SerializeField] private IntEvent onStarCollected;
         [SerializeField] private NullEvent OnBallStartMovingEvent;
         [SerializeField] private NullEvent OnGameOverEvent;
 
@@ -29,6 +29,7 @@ namespace GameCore
         private List<GameObject> _obsticles = new List<GameObject>();
         private GameObject _currentScoreItem;
         private int _lastScoreStep = 0;
+        private int _baseScore;
 
         private bool _isGameOver = true;
         private Sequence _startSequence;
@@ -39,6 +40,8 @@ namespace GameCore
                 return;
 
             _isGameOver = false;
+            _baseScore = 0;
+            _lastScoreStep = 0;
             _startSequence = DOTween.Sequence();
             _startSequence.AppendCallback(() =>
             {
@@ -52,7 +55,7 @@ namespace GameCore
 
         void OnEnable()
         {
-            OnScoreChanged.OnEventRaised += OnScoreEvent;
+            onStarCollected.OnEventRaised += OnStarCollected;
             OnBallStartMovingEvent.OnEventRaised += OnBallStartMoving;
             OnGameOverEvent.OnEventRaised += CleaningRing;
         }
@@ -85,28 +88,20 @@ namespace GameCore
 
         void OnDisable()
         {
-            OnScoreChanged.OnEventRaised -= OnScoreEvent;
+            onStarCollected.OnEventRaised -= OnStarCollected;
             OnBallStartMovingEvent.OnEventRaised -= OnBallStartMoving;
             OnGameOverEvent.OnEventRaised -= CleaningRing;
             _startSequence?.Kill();
             _startSequence = null;
         }
 
-        public bool TryConsumeScoreItem(Collider2D hit)
-        {
-            if (_isGameOver || !hit || !hit.enabled || !hit.isTrigger || hit.gameObject != _currentScoreItem)
-                return false;
-
-            hit.enabled = false;
-            return true;
-        }
-
-        void OnScoreEvent(int score)
+        void OnStarCollected(int basePoints)
         {
             if (_isGameOver || !_currentScoreItem)
                 return;
 
-            int step = score / scoreStep;
+            _baseScore += basePoints;
+            int step = _baseScore / scoreStep;
 
             if (step > _lastScoreStep)
             {
@@ -115,7 +110,9 @@ namespace GameCore
             }
 
             RefreshObstacles();
-            _currentScoreItem.GetComponentInChildren<ParticleSystem>().Play();
+            var sparkle = _currentScoreItem.GetComponentInChildren<ParticleSystem>();
+            if (sparkle)
+                sparkle.Play();
             RefreshScoreItem();
         }
 
@@ -228,18 +225,11 @@ namespace GameCore
                 });
         }
 
-        void RemoveScoreItem(GameObject ob)
+        void RemoveScoreItem(GameObject pickup)
         {
-
-            DOTween.Kill(ob.transform);
-            ob.transform.DOScale(Vector3.zero, removeAnimTime)
-                .SetEase(Ease.InBack)
-                .OnComplete(() =>
-                {
-
-                    if (ob)
-                        Destroy(ob);
-                });
+            if (pickup.TryGetComponent<ScorePickup>(out var scorePickup))
+                scorePickup.Retire();
+            RemoveWithAnimation(pickup);
         }
     }
 }

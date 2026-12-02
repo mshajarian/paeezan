@@ -100,7 +100,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f0a1a06de1b442fbb472ba3b68b28846, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  OnScoreChanged: {fileID: 11400000, guid: db30db1ce9eefb04ab40230346534c26, type: 2}
+  onStarCollected: {fileID: 11400000, guid: 9bb08eba3e454aaeaf43da5ea8f21c45, type: 2}
   OnBallStartMovingEvent: {fileID: 11400000, guid: 30e25eb3e35a48e4eaf85de946547ee8, type: 2}
   OnGameOverEvent: {fileID: 11400000, guid: 5ccc7e5964b70384f887f7cae16219e1, type: 2}
   center: {fileID: 7798206852334355926}

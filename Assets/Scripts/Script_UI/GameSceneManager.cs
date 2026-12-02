@@ -1,3 +1,4 @@
+using DG.Tweening;
 using Enums;
 using ScriptableObjects.GameEvents;
 using ScriptableObjects.Services;
@@ -19,6 +20,12 @@ namespace UI
         private int playerScore;
         private int playerHighScore;
         private bool highScoreSoundPlayed;
+        private Color initialScoreColor;
+
+        private void Awake()
+        {
+            initialScoreColor = playerScoreText.color;
+        }
 
         private void Start()
         {
@@ -27,7 +34,7 @@ namespace UI
             playerScore = 0;
             playerScoreText.text = "Score : 0";
 
-            playerHighScore = PlayerPrefsSaveService.Main.LoadInt("PlayerScore", 5000);
+            playerHighScore = PlayerPrefsSaveService.Main.LoadHighScore();
             playerHighScoreText.text = "HighScore : " + playerHighScore;
         }
 
@@ -41,10 +48,19 @@ namespace UI
         {
             OnScoreChanged.OnEventRaised -= OnScoreChange;
             OnGameStarted.OnEventRaised -= OnGameStart;
+            if (playerScoreText)
+            {
+                playerScoreText.DOKill();
+                playerScoreText.rectTransform.DOKill();
+            }
         }
 
         private void OnGameStart()
         {
+            playerScoreText.DOKill();
+            playerScoreText.rectTransform.DOKill();
+            playerScoreText.color = initialScoreColor;
+            playerScoreText.rectTransform.localScale = Vector3.one;
 
             highScoreSoundPlayed = false;
 
@@ -54,13 +70,25 @@ namespace UI
 
         private void OnScoreChange(int score)
         {
+            bool doubledStar = score - playerScore > 1;
             playerScore = score;
             playerScoreText.text = "Score : " + score;
+
+            if (doubledStar)
+            {
+                playerScoreText.DOKill();
+                playerScoreText.rectTransform.DOKill();
+                playerScoreText.color = new Color32(255, 205, 79, 255);
+                playerScoreText.rectTransform.localScale = Vector3.one;
+                playerScoreText.DOColor(initialScoreColor, .55f).SetUpdate(true);
+                playerScoreText.rectTransform
+                    .DOPunchScale(new Vector3(.2f, .2f, 0f), .38f, 7, .55f).SetUpdate(true);
+            }
             
             if (playerScore > playerHighScore)
             {
                 playerHighScore = playerScore;
-                PlayerPrefsSaveService.Main.SaveInt("PlayerScore", playerHighScore);
+                PlayerPrefsSaveService.Main.SaveHighScore(playerHighScore);
                 playerHighScoreText.text = "HighScore : " + playerHighScore;
                 
                 if (!highScoreSoundPlayed)

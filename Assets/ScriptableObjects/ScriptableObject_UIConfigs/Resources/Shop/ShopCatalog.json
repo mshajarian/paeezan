@@ -1,0 +1,38 @@
+{
+    "schemaVersion": 1,
+    "allowFreeTestCoin": true,
+    "sections": [
+        {
+            "id": "powerups",
+            "displayName": "Powerups",
+            "category": "powerup",
+            "order": 10,
+            "items": [
+                { "id": "powerup.shield", "displayName": "Shield", "priceCoins": 5, "quantityPerPurchase": 1, "forSale": true, "order": 10, "visualId": "shield", "tint": "#FFFFFF" },
+                { "id": "powerup.double_score", "displayName": "Double Score", "priceCoins": 6, "quantityPerPurchase": 1, "forSale": true, "order": 20, "visualId": "score", "tint": "#FFFFFF" }
+            ]
+        },
+        {
+            "id": "player-themes",
+            "displayName": "Player themes",
+            "category": "player_theme",
+            "order": 20,
+            "items": [
+                { "id": "player.classic", "displayName": "Classic Ball", "priceCoins": 0, "forSale": false, "order": 0, "visualId": "ball", "tint": "#397FA0" },
+                { "id": "player.amber", "displayName": "Amber", "priceCoins": 20, "forSale": true, "order": 10, "visualId": "ball_amber", "tint": "#F7B745" },
+                { "id": "player.jade", "displayName": "Jade", "priceCoins": 20, "forSale": true, "order": 20, "visualId": "ball_jade", "tint": "#30CBA0" }
+            ]
+        },
+        {
+            "id": "world-themes",
+            "displayName": "World themes",
+            "category": "world_theme",
+            "order": 30,
+            "items": [
+                { "id": "world.classic", "displayName": "Classic Ring", "priceCoins": 0, "forSale": false, "order": 0, "visualId": "ring", "tint": "#000000", "backgroundTint": "#FFFFFF" },
+                { "id": "world.dawn", "displayName": "Dawn", "priceCoins": 35, "forSale": true, "order": 10, "visualId": "ring_dawn", "tint": "#FFBF5A", "backgroundTint": "#241633" },
+                { "id": "world.mist", "displayName": "Mist", "priceCoins": 35, "forSale": true, "order": 20, "visualId": "ring_mist", "tint": "#83E8FF", "backgroundTint": "#081B35" }
+            ]
+        }
+    ]
+}

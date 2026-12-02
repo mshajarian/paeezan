@@ -23,7 +23,8 @@ namespace Progression
         NoReward,
         SaveUnavailable,
         BalanceLimit,
-        QuantityLimit
+        QuantityLimit,
+        CatalogUnavailable
     }
 
     public sealed class ProgressionService
@@ -31,9 +32,10 @@ namespace Progression
         public const string DefaultPlayerThemeId = "player.classic";
         public const string DefaultWorldThemeId = "world.classic";
         public const string ShieldId = "powerup.shield";
-        public const string SlowOrbitId = "powerup.slow_orbit";
+        public const string DoubleScoreId = "powerup.double_score";
 
-        private const int CurrentSchemaVersion = 1;
+        private const string LegacySlowOrbitId = "powerup.slow_orbit";
+        private const int CurrentSchemaVersion = 2;
 
         private readonly IProgressionStorage storage;
         private SaveData data = new SaveData();
@@ -104,20 +106,20 @@ namespace Progression
             return Commit(next);
         }
 
-        public ProgressionResult PurchasePowerup(string id, int priceCoins)
+        public ProgressionResult PurchasePowerup(string id, int priceCoins, int quantityPerPurchase = 1)
         {
-            if (!IsKnownPowerup(id) || priceCoins <= 0)
+            if (!IsKnownPowerup(id) || priceCoins <= 0 || quantityPerPurchase <= 0)
                 return ProgressionResult.InvalidRequest;
             if (priceCoins > Coins)
                 return ProgressionResult.InsufficientFunds;
 
             int quantity = GetPowerupQuantity(id);
-            if (quantity == int.MaxValue)
+            if (quantityPerPurchase > int.MaxValue - quantity)
                 return ProgressionResult.QuantityLimit;
 
             SaveData next = data.Copy();
             next.coins -= priceCoins;
-            SetPowerupQuantity(next.consumables, id, quantity + 1);
+            SetPowerupQuantity(next.consumables, id, quantity + quantityPerPurchase);
             return Commit(next);
         }
 
@@ -138,6 +140,16 @@ namespace Progression
         public long BeginRun()
         {
             return lastIssuedRunId == long.MaxValue ? 0 : ++lastIssuedRunId;
+        }
+
+        internal ProgressionResult GrantFreeTestCoin()
+        {
+            if (Coins == int.MaxValue)
+                return ProgressionResult.BalanceLimit;
+
+            SaveData next = data.Copy();
+            next.coins += 1;
+            return Commit(next);
         }
 
         public ProgressionResult AwardRun(long runId, int starsCollected)
@@ -255,7 +267,7 @@ namespace Progression
             }
         }
 
-        private static bool IsThemeId(ThemeCategory category, string id)
+        internal static bool IsThemeId(ThemeCategory category, string id)
         {
             return category switch
             {
@@ -271,9 +283,9 @@ namespace Progression
                 && id.Trim() == id && !string.IsNullOrWhiteSpace(id.Substring(prefix.Length));
         }
 
-        private static bool IsKnownPowerup(string id)
+        internal static bool IsKnownPowerup(string id)
         {
-            return id == ShieldId || id == SlowOrbitId;
+            return id == ShieldId || id == DoubleScoreId;
         }
 
         private static void SetPowerupQuantity(List<InventoryItem> inventory, string id, int count)
@@ -352,16 +364,31 @@ namespace Progression
                 if (savedInventory == null)
                     return;
 
+                int legacySlowOrbit = 0;
                 foreach (var item in savedInventory)
                 {
                     if (!HasIdPrefix(item.itemId, "powerup.") || item.count <= 0)
                         continue;
+
+                    if (item.itemId == LegacySlowOrbitId)
+                    {
+                        legacySlowOrbit = Math.Max(legacySlowOrbit, item.count);
+                        continue;
+                    }
 
                     int existingIndex = consumables.FindIndex(saved => saved.itemId == item.itemId);
                     if (existingIndex < 0)
                         consumables.Add(item);
                     else if (item.count > consumables[existingIndex].count)
                         consumables[existingIndex] = item;
+                }
+
+                if (legacySlowOrbit > 0)
+                {
+                    int index = consumables.FindIndex(item => item.itemId == DoubleScoreId);
+                    int existingCount = index < 0 ? 0 : consumables[index].count;
+                    int migratedCount = (int)Math.Min(int.MaxValue, (long)existingCount + legacySlowOrbit);
+                    SetPowerupQuantity(consumables, DoubleScoreId, migratedCount);
                 }
             }
 
