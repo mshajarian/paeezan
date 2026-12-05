@@ -7,13 +7,12 @@ TrickyRing is a Unity 6 orbit game. Switch lanes to collect stars and avoid haza
 The project supports two Unity versions through separate Git branches:
 
 - **Main branch:** Unity 6000.0.58f2 (default).
-- **Alternative branch:** Unity 6000.6.6f1.
 
 Make sure to check out the appropriate branch and use its corresponding Unity Editor version to avoid compatibility issues and unintended project upgrades.
 
 ## Open and play
 
-1. In Unity Hub, add this project folder and open it with **Unity 6000.0.58f2** for the main branch or **Unity 6000.6.6f1** for the alternative branch. [ProjectVersion.txt](ProjectSettings/ProjectVersion.txt)
+1. In Unity Hub, add this project folder and open it with **Unity 6000.0.58f2**  [ProjectVersion.txt](ProjectSettings/ProjectVersion.txt)
 2. Open `Scene_Splash` and press Play. On first launch, enter and save a player name when prompted. [Scene_Splash.unity](Assets/Scenes/Scene_Splash.unity)
 3. Select **Home → Start**. Tap the playfield or click with the mouse to switch between the inner and outer lanes. Use the HUD buttons to activate powerups.
 
