@@ -1,0 +1,113 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0f9ca55fe131e574695d030ac64c6677, type: 3}
+  m_Name: ShopCatalogConfig
+  m_EditorClassIdentifier: Progression.Runtime::Progression.ShopCatalogConfig
+  schemaVersion: 1
+  allowFreeTestCoin: 1
+  useJsonCatalog: 1
+  sections:
+  - id: powerups
+    displayName: Powerups
+    category: 0
+    order: 10
+    items:
+    - id: powerup.shield
+      displayName: Shield
+      priceCoins: 5
+      quantityPerPurchase: 1
+      forSale: 1
+      order: 10
+      visualId: shield
+      iconOverride: {fileID: 21300000, guid: 32d185c3a9c74f54b8bf5e9f2246b42a, type: 3}
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      backgroundTint: {r: 1, g: 1, b: 1, a: 1}
+    - id: powerup.double_score
+      displayName: Double Score
+      priceCoins: 6
+      quantityPerPurchase: 1
+      forSale: 1
+      order: 20
+      visualId: score
+      iconOverride: {fileID: 21300000, guid: 752d8f44566b46e7a448db5fb154242f, type: 3}
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      backgroundTint: {r: 1, g: 1, b: 1, a: 1}
+  - id: player-themes
+    displayName: Player themes
+    category: 1
+    order: 20
+    items:
+    - id: player.classic
+      displayName: Classic Ball
+      priceCoins: 0
+      quantityPerPurchase: 0
+      forSale: 0
+      order: 0
+      visualId: ball
+      iconOverride: {fileID: -6231044458718751821, guid: 62f770402f47a594aba023fd1766e418, type: 3}
+      tint: {r: 0.2235294, g: 0.4980392, b: 0.627451, a: 1}
+      backgroundTint: {r: 1, g: 1, b: 1, a: 1}
+    - id: player.amber
+      displayName: Amber
+      priceCoins: 20
+      quantityPerPurchase: 0
+      forSale: 1
+      order: 10
+      visualId: ball_amber
+      iconOverride: {fileID: 21300000, guid: 359632f2f369e834b91d9540976bb736, type: 3}
+      tint: {r: 0.9686275, g: 0.7176471, b: 0.2705882, a: 1}
+      backgroundTint: {r: 1, g: 1, b: 1, a: 1}
+    - id: player.jade
+      displayName: Jade
+      priceCoins: 20
+      quantityPerPurchase: 0
+      forSale: 1
+      order: 20
+      visualId: ball_jade
+      iconOverride: {fileID: 21300000, guid: 4b4e90db8a5d6b64d9f43e2cd40f7abf, type: 3}
+      tint: {r: 0.1882353, g: 0.7960784, b: 0.627451, a: 1}
+      backgroundTint: {r: 1, g: 1, b: 1, a: 1}
+  - id: world-themes
+    displayName: World themes
+    category: 2
+    order: 30
+    items:
+    - id: world.classic
+      displayName: Classic Ring
+      priceCoins: 0
+      quantityPerPurchase: 0
+      forSale: 0
+      order: 0
+      visualId: ring
+      iconOverride: {fileID: 21300000, guid: e1429d602ce477e43bff7416ef975da0, type: 3}
+      tint: {r: 0, g: 0, b: 0, a: 1}
+      backgroundTint: {r: 1, g: 1, b: 1, a: 1}
+    - id: world.dawn
+      displayName: Dawn
+      priceCoins: 35
+      quantityPerPurchase: 0
+      forSale: 1
+      order: 10
+      visualId: ring_dawn
+      iconOverride: {fileID: 21300000, guid: f983b074ed0abfd489b2704870a423cc, type: 3}
+      tint: {r: 1, g: 0.7490196, b: 0.3529412, a: 1}
+      backgroundTint: {r: 0.8267729, g: 0.6650944, b: 1, a: 1}
+    - id: world.mist
+      displayName: Mist
+      priceCoins: 35
+      quantityPerPurchase: 0
+      forSale: 1
+      order: 20
+      visualId: ring_mist
+      iconOverride: {fileID: 21300000, guid: a38948585fec1474db56e1398ebed949, type: 3}
+      tint: {r: 0.5137255, g: 0.9098039, b: 1, a: 1}
+      backgroundTint: {r: 0.6273585, g: 0.784696, b: 1, a: 1}

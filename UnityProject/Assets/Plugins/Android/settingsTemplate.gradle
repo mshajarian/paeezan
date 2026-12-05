@@ -1,0 +1,56 @@
+pluginManagement {
+    repositories {
+        // The build environment receives 404s from Google's Maven endpoint for Android plugins.
+        maven {
+            url = uri('https://maven.aliyun.com/repository/google')
+            content {
+                includeGroupByRegex 'com\\.android(\\..*)?'
+                includeGroupByRegex 'androidx(\\..*)?'
+            }
+        }
+        **ARTIFACTORYREPOSITORY**
+        gradlePluginPortal()
+        google()
+        mavenCentral()
+    }
+}
+
+include ':launcher'
+include ':unityLibrary'
+**INCLUDES**
+
+dependencyResolutionManagement {
+    repositoriesMode.set(RepositoriesMode.PREFER_SETTINGS)
+    repositories {
+        // This machine receives 404s from Google's Maven endpoint for these AndroidX versions.
+        // Scope the mirror to only the artifacts that failed so other groups keep using their
+        // normal repositories.
+        maven {
+            url = uri('https://maven.aliyun.com/repository/google')
+            content {
+                includeVersion 'androidx.annotation', 'annotation', '1.3.0'
+                includeVersion 'androidx.annotation', 'annotation-experimental', '1.3.0'
+                includeVersion 'androidx.arch.core', 'core-common', '2.1.0'
+                includeVersion 'androidx.arch.core', 'core-runtime', '2.0.0'
+                includeVersion 'androidx.concurrent', 'concurrent-futures', '1.0.0'
+                includeVersion 'androidx.core', 'core', '1.9.0'
+                includeVersion 'androidx.core', 'core-ktx', '1.9.0'
+                includeVersion 'androidx.lifecycle', 'lifecycle-common', '2.5.1'
+                includeVersion 'androidx.lifecycle', 'lifecycle-livedata', '2.0.0'
+                includeVersion 'androidx.lifecycle', 'lifecycle-livedata-core', '2.5.1'
+                includeVersion 'androidx.lifecycle', 'lifecycle-process', '2.4.1'
+                includeVersion 'androidx.lifecycle', 'lifecycle-runtime', '2.5.1'
+                includeVersion 'androidx.lifecycle', 'lifecycle-viewmodel', '2.5.1'
+                includeVersion 'androidx.lifecycle', 'lifecycle-viewmodel-savedstate', '2.5.1'
+                includeVersion 'androidx.savedstate', 'savedstate', '1.2.0'
+                includeVersion 'androidx.tracing', 'tracing', '1.0.0'
+            }
+        }
+        **ARTIFACTORYREPOSITORY**
+        google()
+        mavenCentral()
+        flatDir {
+            dirs "${project(':unityLibrary').projectDir}/libs"
+        }
+    }
+}
